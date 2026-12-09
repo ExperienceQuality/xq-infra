@@ -1,9 +1,9 @@
 {
   "name": "@experiencequality/test-infra",
-  "version": "1.0.4",
+  "version": "1.1.0-dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ExperienceQuality/xq-platform.git",
+    "url": "https://github.com/ExperienceQuality/xq-infra.git",
     "directory": "packages/test-infra"
   },
   "publishConfig": {
@@ -15,6 +15,7 @@
   },
   "scripts": {
     "build": "tsc -b",
+    "ci:publish": "pnpm run build && pnpm publish --no-git-checks",
     "check": "tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run --config vitest.config.ts"
   },
