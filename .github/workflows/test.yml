@@ -1,0 +1,21 @@
+# hub-stage: test
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    uses: ExperienceQuality/.github/.github/workflows/node-test.yml@v2
+    with:
+      package-manager: pnpm
